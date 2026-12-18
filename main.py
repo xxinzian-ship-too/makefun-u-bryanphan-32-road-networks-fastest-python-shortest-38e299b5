@@ -82,3 +82,32 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- Pure graph/path helpers (handwritten dec18; not used by solve) ---
+def build_adjacency(n, roads):
+    """Adjacency list from (u, v, w) triples, dropping bad endpoints."""
+    graph = [[] for _ in range(n)]
+    for u, v, w in roads:
+        if 0 <= u < n and 0 <= v < n:
+            graph[u].append((v, w))
+    return graph
+
+
+def edge_count(graph):
+    """Total directed roads stored in an adjacency list (0 if empty)."""
+    return sum(len(neighbours) for neighbours in graph)
+
+
+def reachable_nodes(dist):
+    """Indices whose distance is known (non-negative)."""
+    return [i for i, d in enumerate(dist) if d >= 0]
+
+
+def farthest_node(dist):
+    """(node, distance) of the farthest reachable node, or (-1, -1)."""
+    best_node, best_dist = -1, -1
+    for i, d in enumerate(dist):
+        if d > best_dist:
+            best_node, best_dist = i, d
+    return best_node, best_dist
